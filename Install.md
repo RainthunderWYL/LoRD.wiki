@@ -2,6 +2,6 @@
 
 ## The Matlab Version
 
-You don't need to install but just include the PATH of Matlab scripts in your executable PATH of Matlab environment:
+Don't need installation. Just include the path of LoRD Matlab scripts in your Matlab environment:
 
 `path('<Directory of LoRD>/LoRD/matlab, path);` 
