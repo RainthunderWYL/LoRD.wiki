@@ -5,3 +5,4 @@
 * [Download](https://github.com/RainthunderWYL/LoRD/wiki/Download)
 * [Requirements](https://github.com/RainthunderWYL/LoRD/wiki/Requirements)
 * [Install](https://github.com/RainthunderWYL/LoRD/wiki/Install)
+* [Quick start](https://github.com/RainthunderWYL/LoRD/wiki/QuickStart)
