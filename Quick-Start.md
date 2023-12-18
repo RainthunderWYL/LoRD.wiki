@@ -4,6 +4,36 @@ Download all demo files for ARD:
 
 [OneDrive](https://1drv.ms/u/s!AsKfeg1K3uHvix273n6-TUCVV3SI?e=LUvb7a) / [Google Drive](https://drive.google.com/file/d/1zIH_6Cr8yErBFqvr2rQvQM4eeS2e1_Cm/view?usp=sharing) / [OneDrive for Nanjing University](https://njuedu-my.sharepoint.cn/:u:/g/personal/ky2211909_365_nju_edu_cn/EZMSEyZEkoRCsEUEkqjH77kBOhjeqBapAWiRvfkEpYN2Ww?e=6A7td3) / [Baidu Disk](https://pan.baidu.com/s/14NJ24LhBh6jwCGBFRkpEgQ) (Extraction code: otbq)
 
+## The ARD function
+
+```MATLAB
+RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
+```
+
+* B1, B2, and B3 are 3D matrices of discrete magnetic field on three directions. Notice that they follow the **meshgrid** data model of Matlab, namely, the first dimension is $x^2$, the second dimension is $x^1$, and the third dimension is $x^3$.
+* x1, x2, and x3 are 1D coordinate arrays on three directions.
+* At present, ARD can only process uniform Cartesian mesh. But users can use interpolation to generate uniform Cartesian mesh inputs from other complex mesh models.
+* N1, N2, and N3 are three optional inputs with the same size as the magnetic field data, which passes user-defined data of a nonideal electric field ($\bf N$) to ARD. Without N1-N3, ARD will suppose the nonideal term is induced by a Joule dissipation with a constant resistivity and use $\mathbf{J}=\nabla\times\mathbf{B}$ to replace $\bf N$.
+* Parameters is a structure containing fields of key configuration parameters as listed below.
+    * If Parameters.ARD\_AnalyzeAllGrids = 1, ARD analyzes all girds, which should be carefully considered because of the considerable costs of computational resources.
+    * Parameters.ARD\_ScalarThreshold defines a threshold of $\left|E_\parallel\right|$.
+    * ARD can present a histogram of $\left|E_\parallel\right|$ without proceeding further analysis if Parameters.ARD\_ShowThresScalarProfile is set as 1.
+    * Because the magnetic Jacobian matrix $\mathbf{D}^{lmn}_B$ might have small trace components resulting from numerical errors, ARD provides an option to clean the trace by $\mathbf{D}^{lmn}_B-1/3tr\left(\mathbf{D}^{lmn}_B\right)\mathbf{I}$, which is controlled by \texttt{Parameters.ARD\_FixTrace}.
+    * If Parameters.NumRAMBlock is larger than 1, ARD divides the original field data into **NumRAMBlock** blocks and sequentially analyzes each block to avoid RAM overflow, which is useful for processing massive magnetic field data.
+
+![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/b38984bf-3ced-4ed9-bd25-3c1a815ce331)
+
+
+## The input API
+
+The **Tool_LoadData_Bin** function can load 3D magnetic field components from binary data.
+
+The binary file should save the 3D data of $B^1$ in a 1D array, in which the $x^1$-direction index changes fastest and the $x^3$-direction index changes slowest.
+
+See the demo for details.
+
+## The demo script
+
 You can quickly get familiar with the **ARD** function and several useful built-in tools by reading this demo script: 
 
 ```MATLAB
