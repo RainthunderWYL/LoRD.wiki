@@ -139,6 +139,3 @@ The demo script outputs this figure:
 
 ![demo](https://github.com/RainthunderWYL/LoRD/assets/30300990/f735f961-3ee3-4196-99ee-046c755acf76)
 
-
-
-# ANP
