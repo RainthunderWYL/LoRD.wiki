@@ -23,6 +23,21 @@ RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
 
 ![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/b38984bf-3ced-4ed9-bd25-3c1a815ce331)
 
+## The output: RDInfo structure
+
+The output **RDInfo** is a structure containing two fields, namely, **RDInfo.Data** and **RDInfo.ExtraData**.
+
+**RDInfo.Data** is a $N_\mathrm{RD}\times 7$ matrix.
+Each row saves the data of an analyzed grid and the columns correspond to 7 key attributes, including **x1**, **x2**, **x3**, **RDType**, **Is2DExtrema**, **EigAngle**, and **RatioMTrace**.
+* **x1**, **x2**, and **x3** are the $x^1$, $x^2$, and $x^3$ coordinates, respectively.
+* **RDType** is an integer number taking values from 1 to 9, marking the types of $\mathbf{B}_\perp$.
+* **Is2DExtrema** labels whether the grid is a 2D extreme point of $E_\parallel$.
+* **EigAngle** and **RatioMTrace** save the values of $\theta_\mathrm{eig}$ and $R_\mathrm{tr}$, respectively.
+
+**RDInfo.ExtraData** is an optional output controlled by **Parameters.OutputExtraData**, which has 25 columns containing information of $\left|\mathbf{B}^{lmn}\right|$, $\mathbf{D}'^{lmn}_B$, $\hat{\bf e}_1^{lmn}$, $\hat{\bf e}_2^{lmn}$, $\hat{\bf e}_3^{lmn}$, and parameters for evaluating local reconnection effects.
+* **Parameters.OutputExtraData** is forcibly set as 1 if **Parameters.ARD_AnalyzeLocalEffects** is enabled.
+* ARD can also save the output RDInfo into .mat or .csv files, which is set by **Parameters.OutputType**.
+* Users can customize the output directory by **Parameters.OutputDir** and also attach a label behind the filename via **Parameters.OutputLabel**.
 
 ## The input API
 
@@ -119,5 +134,11 @@ hflO = Tool_PreviewFieldLines(B1,B2,B3,x1,x2,x3,'s',...
 hold off;
 
 ```
+
+The demo script outputs this figure:
+
+![demo](https://github.com/RainthunderWYL/LoRD/assets/30300990/f735f961-3ee3-4196-99ee-046c755acf76)
+
+
 
 # ANP
