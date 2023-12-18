@@ -86,7 +86,7 @@ LineConf.Width = 0.5; % Field-line width
 % The field-line preview function:
 hflO = Tool_PreviewFieldLines(B1,B2,B3,x1,x2,x3,'s',...
                               R0_O,Radius_O,n_sample_O,LineConf);
-hold off
+hold off;
 
 ```
 
