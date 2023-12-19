@@ -1,4 +1,4 @@
-# ARD
+## Demo resources
 
 Download all demo files for ARD: 
 
