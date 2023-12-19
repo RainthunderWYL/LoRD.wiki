@@ -21,7 +21,18 @@ RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
     * Because the magnetic Jacobian matrix $\mathbf{D}^{lmn}_B$ might have small trace components resulting from numerical errors, ARD provides an option to clean the trace by $\mathbf{D}^{lmn}_B-1/3tr\left(\mathbf{D}^{lmn}_B\right)\mathbf{I}$, which is controlled by Parameters.ARD_FixTrace.
     * If Parameters.NumRAMBlock is larger than 1, ARD divides the original field data into **NumRAMBlock** blocks and sequentially analyzes each block to avoid RAM overflow, which is useful for processing massive magnetic field data.
 
-![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/b38984bf-3ced-4ed9-bd25-3c1a815ce331)
+|Parameter Fields|Description|Values|
+|----------|----------|----------|
+|NumRAMBlock|Number of RAM blocks|Positive integer|
+|OutputType |Select format of output file| -1: no output file; 0: .mat; 1: .csv|
+|OutputDir |Output directory| String|
+|OutputLabel |User-defined label on output filename |String|
+|OutputExtraData| Output ExtraData| 0: false; 1: true|
+|ARD_AnalyzeAllGrids| Skip Step 1 and analyze all grids| 0: false; 1: true|
+|ARD_ScalarThreshold| Threshold value of $\mathrm{abs}\left(E_\parallel\right)$ |Nonnegative real numbers|
+|ARD_ShowThresScalarProfile |Draw a histogram of $\mathrm{abs}\left(E_\parallel\right)$ without running ARD |0: false; 1: true|
+|ARD_FixTrace |Fix the trace of $\mathbf{D}^{lmn}_B$ from numerical errors |0: false; 1: true|
+|ARD_AnalyzeLocalEffects |Analyze local reconnection effects | 0: false; 1: true|
 
 ## The output: RDInfo structure
 
