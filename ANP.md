@@ -29,6 +29,9 @@ Each row saves the data of an analyzed grid and the columns correspond to 7 key 
 * ARD can also save the output RDInfo into .mat or .csv files, which is set by **Parameters.OutputType**.
 * Users can customize the output directory by **Parameters.OutputDir** and also attach a label behind the filename via **Parameters.OutputLabel**.
 
+![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/ea5819e8-1435-45e3-8a2f-bd1cb8d0d93d)
+
+
 ## The input API
 
 The same as ARD.
