@@ -1,3 +1,7 @@
+## Theory
+
+See [Parnell et al. (1996)](https://pubs.aip.org/aip/pop/article-abstract/3/3/759/262933/The-structure-of-three-dimensional-magnetic?redirectedFrom=fulltext).
+
 ## Demo resources
 
 See the Demo scrpit at <LoRD Directory>/demo/ANP 
@@ -11,26 +15,30 @@ NPInfo = ANP(B1,B2,B3,x1,x2,x3,Parameters);
 * Inputs of ANP are the same as ARD
 * Parameters structure are also similar:
 
-![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/b38984bf-3ced-4ed9-bd25-3c1a815ce331)
+|Parameter Fields|Description|Values|
+|----------|----------|----------|
+|NumRAMBlock|Number of RAM blocks|Positive integer|
+|OutputType |Select format of output file| -1: no output file; 0: .mat; 1: .csv|
+|OutputDir |Output directory| String|
+|OutputLabel |User-defined label on output filename |String|
+|OutputExtraData| Output ExtraData| 0: false; 1: true|
+|ANP_NullBThres | B-value under this variable is 0| A small number|
+|ANP_NumMaxIter | Maximum number of iterations for root-finding |Positive integer|
+|ANP_NPJacobianMethod | First calculate Jacobian by central difference then interpolation |0: false; 1: true|
+|ANP_FixTrace |Fix the trace of $\mathbf{D}^{lmn}_B$ from numerical errors |0: false; 1: true|
 
-## The output: RDInfo structure
 
-The output **RDInfo** is a structure containing two fields, namely, **RDInfo.Data** and **RDInfo.ExtraData**.
+## The output: NPInfo structure
 
-**RDInfo.Data** is a $N_\mathrm{RD}\times 7$ matrix.
-Each row saves the data of an analyzed grid and the columns correspond to 7 key attributes, including **x1**, **x2**, **x3**, **RDType**, **Is2DExtrema**, **EigAngle**, and **RatioMTrace**.
-* **x1**, **x2**, and **x3** are the $x^1$, $x^2$, and $x^3$ coordinates, respectively.
-* **RDType** is an integer number taking values from 1 to 9, marking the types of $\mathbf{B}_\perp$.
-* **Is2DExtrema** labels whether the grid is a 2D extreme point of $E_\parallel$.
-* **EigAngle** and **RatioMTrace** save the values of $\theta_\mathrm{eig}$ and $R_\mathrm{tr}$, respectively.
+The output **NPInfo** is a structure containing two fields, namely, **NPInfo.Data** and **NPInfo.ExtraData**.
 
-**RDInfo.ExtraData** is an optional output controlled by **Parameters.OutputExtraData**, which has 25 columns containing information of $\left|\mathbf{B}^{lmn}\right|$, $\mathbf{D}'^{lmn}_B$, $\hat{\bf e}_1^{lmn}$, $\hat{\bf e}_2^{lmn}$, $\hat{\bf e}_3^{lmn}$, and parameters for evaluating local reconnection effects.
-* **Parameters.OutputExtraData** is forcibly set as 1 if **Parameters.ARD_AnalyzeLocalEffects** is enabled.
-* ARD can also save the output RDInfo into .mat or .csv files, which is set by **Parameters.OutputType**.
-* Users can customize the output directory by **Parameters.OutputDir** and also attach a label behind the filename via **Parameters.OutputLabel**.
+**NPInfo.Data** is a $N_\mathrm{NP}\times 4$ matrix.
+Each row saves the data of an analyzed grid and the columns correspond to 4 key attributes, including **x1**, **x2**, **x3**, and **NPType**. 
 
+**NPInfo.ExtraData** is an optional output controlled by **Parameters.OutputExtraData**, which has 14 columns containing information of $\nabla\mathbf{B}$, $Det_M$, $J$, $J_\perp$, and $D_M$.
+
+The types of null points are classified by:
 ![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/ea5819e8-1435-45e3-8a2f-bd1cb8d0d93d)
-
 
 ## The input API
 
