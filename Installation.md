@@ -8,7 +8,7 @@ The latest version will be distributed on [the LoRD repository](https://github.c
 
 ### Requirements
 
-* Matlab version >= R2016b (We have only tested version >= R2016b)
+* Matlab version >= R2016b (We have only tested versions >= R2016b)
 
 ### Installation
 
