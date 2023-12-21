@@ -29,8 +29,8 @@ RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
 |OutputLabel |User-defined label on output filename |String|
 |OutputExtraData| Output ExtraData| 0: false; 1: true|
 |ARD_AnalyzeAllGrids| Skip Step 1 and analyze all grids| 0: false; 1: true|
-|ARD_ScalarThreshold| Threshold value of $\mathrm{abs}\left(E_\parallel\right)$ |Nonnegative real numbers|
-|ARD_ShowThresScalarProfile |Draw a histogram of $\mathrm{abs}\left(E_\parallel\right)$ without running ARD |0: false; 1: true|
+|ARD_ScalarThreshold| Threshold value of $\left\vert E_\parallel\right\vert$ |Nonnegative real numbers|
+|ARD_ShowThresScalarProfile |Draw a histogram of $\left\vert E_\parallel\right\vert$ without running ARD |0: false; 1: true|
 |ARD_FixTrace |Fix the trace of $\mathbf{D}^{lmn}_B$ from numerical errors |0: false; 1: true|
 |ARD_AnalyzeLocalEffects |Analyze local reconnection effects | 0: false; 1: true|
 
