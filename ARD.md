@@ -91,6 +91,8 @@ Parameters.ARD_AnalyzeLocalEffects = 0;
 %% Run ARD
 RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters);
 
+%%%%%%%%%%%%% You can stop here if just running ARD. %%%%%%%%%%%%%
+
 %% Post analyze
 % Tool_ARD_ReadRDInfo is a function for reading from RDInfo structure
 x_RD = Tool_ARD_ReadRDInfo(RDInfo,'x1');
