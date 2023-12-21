@@ -1,6 +1,8 @@
 ## Theory
 
-See [Parnell et al. (1996)](https://pubs.aip.org/aip/pop/article-abstract/3/3/759/262933/The-structure-of-three-dimensional-magnetic?redirectedFrom=fulltext).
+ANP first finds out all candidates of cells that might enclose null points, then tries to find nulls through root-finding algorithm (the fields beyond grids are estimated by linear interpolation).
+
+ANP classifies the types of 3D nulls based on the theory proposed by [Parnell et al. (1996)](https://pubs.aip.org/aip/pop/article-abstract/3/3/759/262933/The-structure-of-three-dimensional-magnetic?redirectedFrom=fulltext).
 
 ## Demo resources
 
@@ -12,8 +14,8 @@ See the Demo scrpit at <LoRD Directory>/demo/ANP
 NPInfo = ANP(B1,B2,B3,x1,x2,x3,Parameters);
 ```
 
-* Inputs of ANP are the same as ARD
-* Parameters structure are also similar:
+* Definitions of **B1**, **B2**, **B3**, **x1**, **x2**, and **x3** are the same as [ARD](https://github.com/RainthunderWYL/LoRD/wiki/ARD).
+* **Parameters** structure is also similar:
 
 |Parameter Fields|Description|Values|
 |----------|----------|----------|
@@ -27,22 +29,20 @@ NPInfo = ANP(B1,B2,B3,x1,x2,x3,Parameters);
 |ANP_NPJacobianMethod | First calculate Jacobian by central difference then interpolation |0: false; 1: true|
 |ANP_FixTrace |Fix the trace of $\mathbf{D}^{lmn}_B$ from numerical errors |0: false; 1: true|
 
-
 ## The output: NPInfo structure
 
-The output **NPInfo** is a structure containing two fields, namely, **NPInfo.Data** and **NPInfo.ExtraData**.
+**NPInfo**: a structure containing two fields, i.e., **NPInfo.Data** and **NPInfo.ExtraData**.
 
-**NPInfo.Data** is a $N_\mathrm{NP}\times 4$ matrix.
-Each row saves the data of an analyzed grid and the columns correspond to 4 key attributes, including **x1**, **x2**, **x3**, and **NPType**. 
+**NPInfo.Data** is a $N_\mathrm{NP}\times 4$ matrix. Each row saves the data of an analyzed grid and the columns correspond to 4 key attributes, including **x1**, **x2**, **x3**, and **NPType**. 
 
 **NPInfo.ExtraData** is an optional output controlled by **Parameters.OutputExtraData**, which has 14 columns containing information of $\nabla\mathbf{B}$, $Det_M$, $J$, $J_\perp$, and $D_M$.
 
-The types of null points are classified by:
+The types of null points are classified by (see [Parnell et al. (1996)](https://pubs.aip.org/aip/pop/article-abstract/3/3/759/262933/The-structure-of-three-dimensional-magnetic?redirectedFrom=fulltext)):
 ![image](https://github.com/RainthunderWYL/LoRD/assets/30300990/ea5819e8-1435-45e3-8a2f-bd1cb8d0d93d)
 
 ## The input API
 
-The same as ARD.
+The same as [ARD](https://github.com/RainthunderWYL/LoRD/wiki/ARD).
 
 ## The demo script
 
