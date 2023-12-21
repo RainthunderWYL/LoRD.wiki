@@ -1,6 +1,6 @@
 ## Demo resources
 
-Download all demo files for ARD: 
+Download all demo files: 
 
 [OneDrive](https://1drv.ms/u/s!AsKfeg1K3uHvix273n6-TUCVV3SI?e=LUvb7a) / [Google Drive](https://drive.google.com/file/d/1zIH_6Cr8yErBFqvr2rQvQM4eeS2e1_Cm/view?usp=sharing) / [OneDrive for Nanjing University](https://njuedu-my.sharepoint.cn/:u:/g/personal/ky2211909_365_nju_edu_cn/EZMSEyZEkoRCsEUEkqjH77kBOhjeqBapAWiRvfkEpYN2Ww?e=6A7td3) / [Baidu Disk](https://pan.baidu.com/s/14NJ24LhBh6jwCGBFRkpEgQ) (Extraction code: otbq)
 
@@ -10,11 +10,10 @@ Download all demo files for ARD:
 RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
 ```
 
-* B1, B2, and B3 are 3D matrices of discrete magnetic field on three directions. Notice that they follow the **meshgrid** data model of Matlab, namely, the first dimension is $x^2$, the second dimension is $x^1$, and the third dimension is $x^3$.
-* x1, x2, and x3 are 1D coordinate arrays on three directions.
-* At present, ARD can only process uniform Cartesian mesh. But users can use interpolation to generate uniform Cartesian mesh inputs from other complex mesh models.
-* N1, N2, and N3 are three optional inputs with the same size as the magnetic field data, which passes user-defined data of a nonideal electric field ($\bf N$) to ARD. Without N1-N3, ARD will suppose the nonideal term is induced by a Joule dissipation with a constant resistivity and use $\mathbf{J}=\nabla\times\mathbf{B}$ to replace $\bf N$.
-* Parameters is a structure containing fields of key configuration parameters as listed below.
+* **B1**, **B2**, **B3**: 3D matrices of discrete magnetic field on three directions. Notice that they follow the **meshgrid** data model of Matlab, namely, the first dimension is $x^2$, the second dimension is $x^1$, and the third dimension is $x^3$.
+* **x1**, **x2**, **x3**: 1D coordinate arrays on three directions. At present, ARD can only process **uniform Cartesian mesh**. But users can use interpolation to generate uniform Cartesian mesh inputs from other complex mesh models.
+* **N1**, **N2**, **N3**: three **optional** inputs with the same size as the magnetic field data, which passes user-defined data of a nonideal electric field ($\bf N$) to ARD. Without N1-N3, ARD supposes the nonideal term is induced by a Joule dissipation with a constant resistivity and use $\mathbf{J}=\nabla\times\mathbf{B}$ to replace $\bf N$.
+* **Parameters**: a structure containing fields of key configuration parameters as listed below.
     * If Parameters.ARD_AnalyzeAllGrids = 1, ARD analyzes all girds, which should be carefully considered because of the considerable costs of computational resources.
     * Parameters.ARD_ScalarThreshold defines a threshold of $\left|E_\parallel\right|$.
     * ARD can present a histogram of $\left|E_\parallel\right|$ without proceeding further analysis if Parameters.ARD_ShowThresScalarProfile is set as 1.
@@ -36,13 +35,12 @@ RDInfo = ARD(B1,B2,B3,x1,x2,x3,Parameters,N1,N2,N3);
 
 ## The output: RDInfo structure
 
-The output **RDInfo** is a structure containing two fields, namely, **RDInfo.Data** and **RDInfo.ExtraData**.
+**RDInfo**: a structure containing two fields, i.e., **RDInfo.Data** and **RDInfo.ExtraData**.
 
-**RDInfo.Data** is a $N_\mathrm{RD}\times 7$ matrix.
-Each row saves the data of an analyzed grid and the columns correspond to 7 key attributes, including **x1**, **x2**, **x3**, **RDType**, **Is2DExtrema**, **EigAngle**, and **RatioMTrace**.
+**RDInfo.Data**: a $N_\mathrm{RD}\times 7$ matrix ($N_\mathrm{RD}$ is the number of grids recognized by ARD). Each row saves the data of an analyzed grid and the columns correspond to 7 key attributes, including **x1**, **x2**, **x3**, **RDType**, **Is2DExtrema**, **EigAngle**, and **RatioMTrace**.
 * **x1**, **x2**, and **x3** are the $x^1$, $x^2$, and $x^3$ coordinates, respectively.
 * **RDType** is an integer number taking values from 1 to 9, marking the types of $\mathbf{B}_\perp$.
-* **Is2DExtrema** labels whether the grid is a 2D extreme point of $E_\parallel$.
+* **Is2DExtrema** labels whether the grid is a 2D extreme point of $E_\parallel$ on the plane perpendicular to the magnetic field.
 * **EigAngle** and **RatioMTrace** save the values of $\theta_\mathrm{eig}$ and $R_\mathrm{tr}$, respectively.
 
 **RDInfo.ExtraData** is an optional output controlled by **Parameters.OutputExtraData**, which has 25 columns containing information of $\left|\mathbf{B}^{lmn}\right|$, $\mathbf{D}'^{lmn}_B$, $\hat{\bf e}_1^{lmn}$, $\hat{\bf e}_2^{lmn}$, $\hat{\bf e}_3^{lmn}$, and parameters for evaluating local reconnection effects.
