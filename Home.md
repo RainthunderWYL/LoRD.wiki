@@ -13,3 +13,8 @@
 * [Installation](https://github.com/RainthunderWYL/LoRD/wiki/Installation)
 * [ARD](https://github.com/RainthunderWYL/LoRD/wiki/ARD)
 * [ANP](https://github.com/RainthunderWYL/LoRD/wiki/ANP)
+
+# Citations
+
+Please cite the papers listed below for scientific usage:
+1. Yulei Wang, Xin Cheng, Yang Guo, Jinhan Guo, and Mingde Ding, A Method for Determining the Locations and Configurations of Magnetic Reconnection within 3D Turbulent Plasmas, 2023. [Paper URL](https://arxiv.org/abs/2312.15589)
