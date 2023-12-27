@@ -1,3 +1,7 @@
+## Theory
+
+For detailed theoretical backgrounds of the ARD function, please refer to [this paper](https://arxiv.org/abs/2312.15589).
+
 ## Demo resources
 
 Download all demo files: 
