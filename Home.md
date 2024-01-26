@@ -17,4 +17,4 @@
 # Citations
 
 Please cite the papers listed below for scientific usage:
-1. Yulei Wang, Xin Cheng, Yang Guo, Jinhan Guo, and Mingde Ding, A Method for Determining the Locations and Configurations of Magnetic Reconnection within 3D Turbulent Plasmas, 2023. [Paper URL](https://arxiv.org/abs/2312.15589)
+1. Yulei Wang, Xin Cheng, Yang Guo, Jinhan Guo, and Mingde Ding, A Method for Determining the Locations and Configurations of Magnetic Reconnection within 3D Turbulent Plasmas, 2023. [Paper URL](http://dx.doi.org/10.1051/0004-6361/202347564)
