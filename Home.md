@@ -18,3 +18,5 @@
 
 Please cite the papers listed below for scientific usage:
 1. Yulei Wang, Xin Cheng, Yang Guo, Jinhan Guo, and Mingde Ding, A Method for Determining the Locations and Configurations of Magnetic Reconnection within 3D Turbulent Plasmas, 2023. [Paper URL](http://dx.doi.org/10.1051/0004-6361/202347564)
+
+2. Yulei Wang, Xin Cheng, Yang Guo, Jinhan Guo, and Mingde Ding 2024 LoRD: Locate Reconnection Distribution, version 1.00, Astrophysics Source Code Library ascl:1305.002. [ASCL URL](https://ascl.net/2401.014)
